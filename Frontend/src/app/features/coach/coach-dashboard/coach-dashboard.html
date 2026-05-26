@@ -1,0 +1,69 @@
+<!-- ===== Coach Dashboard Page ===== -->
+<div class="coach-wrapper">
+  <div class="coach-content">
+
+    <!-- Page Header -->
+    <div class="coach-header">
+      <div>
+        <h2 class="display-title">
+          <i class="fa-solid fa-chalkboard-user me-2"></i>Coach Panel
+        </h2>
+        <p class="header-subtitle">Manage your trainees and monitor their progress</p>
+      </div>
+    </div>
+
+    <!-- Info Alert -->
+    <div class="coach-alert" *ngIf="errorMessage">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>{{ errorMessage }}</span>
+      <button class="alert-dismiss" (click)="errorMessage = null"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p>Loading trainees...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!isLoading && trainees.length === 0">
+      <i class="fa-solid fa-users-slash"></i>
+      <h3>No trainees yet</h3>
+      <p>Trainees assigned to you will appear here.</p>
+    </div>
+
+    <!-- Trainee Cards Grid -->
+    <div class="trainee-grid" *ngIf="!isLoading && trainees.length > 0">
+      <div class="glass-card trainee-card" *ngFor="let trainee of trainees">
+        <!-- Card Avatar -->
+        <div class="trainee-avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+
+        <!-- Card Info -->
+        <div class="trainee-info">
+          <h3 class="trainee-name">{{ trainee?.fullName ?? '—' }}</h3>
+          <p class="trainee-email">
+            <i class="fa-solid fa-envelope me-1"></i>{{ trainee?.email ?? '—' }}
+          </p>
+          <div class="trainee-meta">
+            <span class="meta-badge">
+              <i class="fa-solid fa-weight-scale me-1"></i>{{ trainee?.bodyWeight ?? '—' }} kg
+            </span>
+          </div>
+        </div>
+
+        <!-- View History Button -->
+        <a
+          class="btn-view-history"
+          [routerLink]="['/coach/trainee', trainee?.id]"
+        >
+          <i class="fa-solid fa-chart-line me-1"></i> View History
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>

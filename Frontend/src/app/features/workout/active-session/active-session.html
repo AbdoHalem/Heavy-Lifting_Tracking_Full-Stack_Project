@@ -1,0 +1,159 @@
+<!-- ActiveSession Component: Real-time workout tracking UI -->
+<div class="session-wrapper">
+  <div class="session-content">
+
+    <!-- Page Header -->
+    <div class="session-page-header">
+      <h2 class="display-title">
+        <i class="fa-solid fa-fire-flame-curved me-2"></i>Active Workout
+      </h2>
+      <p class="header-subtitle" *ngIf="!activeSessionId">Start a new session to begin tracking your lifts</p>
+      <p class="header-subtitle" *ngIf="activeSessionId">
+        Session in progress — {{ currentSets.length }} set(s) logged
+      </p>
+    </div>
+
+    <!-- Alerts -->
+    <div class="session-alert alert-info" *ngIf="errorMessage">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>{{ errorMessage }}</span>
+      <button class="alert-dismiss" (click)="errorMessage = null"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="session-alert alert-success" *ngIf="successMessage">
+      <i class="fa-solid fa-circle-check"></i>
+      <span>{{ successMessage }}</span>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p>Loading exercises...</p>
+    </div>
+
+    <!-- ==================== SECTION 1: Not Started ==================== -->
+    <div class="start-section" *ngIf="!isLoading && !activeSessionId">
+      <div class="glass-card start-card">
+        <div class="start-icon">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+        <h3>Ready to Train?</h3>
+        <p>Hit the button below to start recording your workout sets in real-time.</p>
+        <button class="btn-start" (click)="StartSession()" [disabled]="isStarting">
+          <span *ngIf="!isStarting">
+            <i class="fa-solid fa-play me-2"></i>Start New Workout
+          </span>
+          <span *ngIf="isStarting">
+            <span class="spinner-border spinner-border-sm me-2"></span>Starting...
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 2: In Progress ==================== -->
+    <div *ngIf="!isLoading && activeSessionId">
+
+      <!-- Session Stats Bar -->
+      <div class="session-stats-bar glass-card">
+        <div class="bar-stat">
+          <span class="bar-val">{{ currentSets.length }}</span>
+          <span class="bar-lbl">Sets</span>
+        </div>
+        <div class="bar-stat">
+          <span class="bar-val">{{ GetCurrentVolume() | number }}</span>
+          <span class="bar-lbl">Volume (kg)</span>
+        </div>
+      </div>
+
+      <!-- Add Set Form -->
+      <div class="glass-card form-card">
+        <h4 class="form-title">
+          <i class="fa-solid fa-plus-circle me-2"></i>Add Set
+        </h4>
+        <form [formGroup]="setForm" (ngSubmit)="AddSet()" novalidate>
+          <div class="form-grid">
+            <!-- Exercise Select -->
+            <div class="form-field">
+              <label for="exerciseSelect">Exercise</label>
+              <select id="exerciseSelect" class="form-input" formControlName="exerciseId"
+                [class.is-invalid]="setForm.get('exerciseId')?.touched && setForm.get('exerciseId')?.invalid">
+                <option [ngValue]="null" disabled>Select exercise...</option>
+                <option *ngFor="let ex of availableExercises" [ngValue]="ex?.id ?? ex?.exerciseId">
+                  {{ ex?.name ?? ex?.exerciseName }}
+                </option>
+              </select>
+              <span class="field-error"
+                *ngIf="setForm.get('exerciseId')?.touched && setForm.get('exerciseId')?.invalid">
+                Exercise is required.
+              </span>
+            </div>
+
+            <!-- Weight -->
+            <div class="form-field">
+              <label for="weightInput">Weight (kg)</label>
+              <input type="number" id="weightInput" class="form-input" formControlName="weight" placeholder="0"
+                [class.is-invalid]="setForm.get('weight')?.touched && setForm.get('weight')?.invalid" />
+              <span class="field-error" *ngIf="setForm.get('weight')?.touched && setForm.get('weight')?.invalid">
+                Weight is required (min 0).
+              </span>
+            </div>
+
+            <!-- Reps -->
+            <div class="form-field">
+              <label for="repsInput">Reps</label>
+              <input type="number" id="repsInput" class="form-input" formControlName="reps" placeholder="0"
+                [class.is-invalid]="setForm.get('reps')?.touched && setForm.get('reps')?.invalid" />
+              <span class="field-error" *ngIf="setForm.get('reps')?.touched && setForm.get('reps')?.invalid">
+                Reps is required (min 1).
+              </span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-add-set" [disabled]="isAdding">
+            <span *ngIf="!isAdding">
+              <i class="fa-solid fa-plus me-2"></i>Add Set
+            </span>
+            <span *ngIf="isAdding">
+              <span class="spinner-border spinner-border-sm me-2"></span>Adding...
+            </span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Current Sets Table -->
+      <div class="glass-card sets-card" *ngIf="currentSets.length > 0">
+        <h4 class="form-title">
+          <i class="fa-solid fa-list-check me-2"></i>Sets Logged
+        </h4>
+        <table class="sets-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Exercise</th>
+              <th>Weight</th>
+              <th>Reps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let set of currentSets; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ set?.exerciseName ?? '—' }}</td>
+              <td>{{ set?.weight ?? 0 }} kg</td>
+              <td>{{ set?.reps ?? 0 }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- End Workout Button -->
+      <button class="btn-end-workout" (click)="EndSession()" [disabled]="isEnding">
+        <span *ngIf="!isEnding">
+          <i class="fa-solid fa-flag-checkered me-2"></i>End Workout
+        </span>
+        <span *ngIf="isEnding">
+          <span class="spinner-border spinner-border-sm me-2"></span>Finishing...
+        </span>
+      </button>
+    </div>
+
+  </div>
+</div>

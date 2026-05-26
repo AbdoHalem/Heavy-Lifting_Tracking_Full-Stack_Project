@@ -1,0 +1,93 @@
+<!-- ===== Trainee History Page ===== -->
+<div class="th-wrapper">
+  <div class="th-content">
+
+    <!-- Page Header -->
+    <div class="th-header">
+      <div>
+        <h2 class="display-title">
+          <i class="fa-solid fa-chart-line me-2"></i>Trainee History
+        </h2>
+        <p class="header-subtitle">
+          Viewing workout history for trainee #{{ traineeId }}
+        </p>
+      </div>
+      <a routerLink="/coach" class="btn-back">
+        <i class="fa-solid fa-arrow-left me-1"></i> Back to Trainees
+      </a>
+    </div>
+
+    <!-- Info Alert -->
+    <div class="th-alert" *ngIf="errorMessage">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p>Loading trainee history...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!isLoading && workoutHistory.length === 0">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <h3>No workouts recorded</h3>
+      <p>This trainee hasn't logged any sessions yet.</p>
+    </div>
+
+    <!-- Workout Timeline -->
+    <div class="timeline" *ngIf="!isLoading && workoutHistory.length > 0">
+      <div class="timeline-card glass-card" *ngFor="let session of workoutHistory; let i = index">
+        <!-- Timeline Dot -->
+        <div class="timeline-dot">
+          <i class="fa-solid fa-fire-flame-curved"></i>
+        </div>
+
+        <!-- Card Header -->
+        <div class="session-header">
+          <div class="session-date">
+            <i class="fa-regular fa-calendar me-1"></i>
+            {{ FormatDate(session?.startTime) }}
+          </div>
+          <span class="session-badge">Session #{{ session?.id ?? (i + 1) }}</span>
+        </div>
+
+        <!-- Card Stats -->
+        <div class="session-stats">
+          <div class="session-stat">
+            <span class="stat-num">{{ GetTotalVolume(session) | number }}</span>
+            <span class="stat-lbl">Total Volume (kg)</span>
+          </div>
+          <div class="session-stat">
+            <span class="stat-num">{{ GetSetCount(session) }}</span>
+            <span class="stat-lbl">Sets</span>
+          </div>
+        </div>
+
+        <!-- Sets Table -->
+        <div class="session-sets" *ngIf="session?.sets?.length">
+          <table class="sets-table">
+            <thead>
+              <tr>
+                <th>Exercise</th>
+                <th>Weight</th>
+                <th>Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let set of session.sets">
+                <td>{{ set?.exerciseName ?? '—' }}</td>
+                <td>{{ set?.weight ?? 0 }} kg</td>
+                <td>{{ set?.reps ?? 0 }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

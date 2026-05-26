@@ -1,0 +1,138 @@
+<!-- ===== Responsive Navbar ===== -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top" id="mainNavbar">
+  <div class="container">
+    <!-- Brand Logo -->
+    <a class="navbar-brand" routerLink="/" (click)="CollapseMenu()">
+      <i class="fa-solid fa-dumbbell brand-icon-nav"></i>
+      <span class="brand-text">HeavyLifting</span>
+    </a>
+
+    <!-- Mobile Hamburger Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="ToggleMenu()"
+      [attr.aria-expanded]="!isMenuCollapsed"
+      aria-controls="navbarContent"
+      aria-label="Toggle navigation"
+    >
+      <span class="toggler-icon">
+        <i class="fa-solid" [class.fa-bars]="isMenuCollapsed" [class.fa-xmark]="!isMenuCollapsed"></i>
+      </span>
+    </button>
+
+    <!-- Collapsible Nav Content -->
+    <div
+      class="collapse navbar-collapse"
+      id="navbarContent"
+      [class.show]="!isMenuCollapsed"
+    >
+      <!-- Left-side Navigation Links (Visible when logged in) -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0" *ngIf="isLoggedIn">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/dashboard"
+            routerLinkActive="active"
+            (click)="CollapseMenu()"
+          >
+            <i class="fa-solid fa-chart-pie me-1"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/workout/active"
+            routerLinkActive="active"
+            (click)="CollapseMenu()"
+          >
+            <i class="fa-solid fa-fire-flame-curved me-1"></i> Workout
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/workout/history"
+            routerLinkActive="active"
+            (click)="CollapseMenu()"
+          >
+            <i class="fa-solid fa-clock-rotate-left me-1"></i> History
+          </a>
+        </li>
+
+        <!-- Coach Panel: Only visible for users with the "Coach" role -->
+        <li class="nav-item" *ngIf="isCoach">
+          <a
+            class="nav-link nav-link-coach"
+            routerLink="/coach"
+            routerLinkActive="active"
+            (click)="CollapseMenu()"
+          >
+            <i class="fa-solid fa-chalkboard-user me-1"></i> Coach Panel
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right-side: Auth Links -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <!-- Not Authenticated -->
+        <ng-container *ngIf="!isLoggedIn">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/login"
+              routerLinkActive="active"
+              (click)="CollapseMenu()"
+            >
+              <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link btn-register-nav"
+              routerLink="/register"
+              routerLinkActive="active"
+              (click)="CollapseMenu()"
+            >
+              <i class="fa-solid fa-user-plus me-1"></i> Register
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- Authenticated -->
+        <ng-container *ngIf="isLoggedIn">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/profile"
+              routerLinkActive="active"
+              (click)="CollapseMenu()"
+            >
+              <i class="fa-solid fa-user-circle me-1"></i> Profile
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link nav-link-logout"
+              (click)="Logout()"
+              role="button"
+            >
+              <i class="fa-solid fa-arrow-right-from-bracket me-1"></i> Logout
+            </a>
+          </li>
+
+          <!-- User greeting badge (desktop only) -->
+          <li class="nav-item d-none d-lg-flex align-items-center ms-2" *ngIf="userName">
+            <span class="user-badge">
+              <i class="fa-solid fa-circle-user me-1"></i>
+              {{ userName }}
+            </span>
+          </li>
+        </ng-container>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Spacer to push content below the fixed navbar -->
+<div class="navbar-spacer"></div>

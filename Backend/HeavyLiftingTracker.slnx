@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HeavyLiftingTracker.API/HeavyLiftingTracker.API.csproj" />
+  <Project Path="HeavyLiftingTracker.Application/HeavyLiftingTracker.Application.csproj" />
+  <Project Path="HeavyLiftingTracker.Domain/HeavyLiftingTracker.Domain.csproj" />
+  <Project Path="HeavyLiftingTracker.Infrastructure/HeavyLiftingTracker.Infrastructure.csproj" />
+</Solution>

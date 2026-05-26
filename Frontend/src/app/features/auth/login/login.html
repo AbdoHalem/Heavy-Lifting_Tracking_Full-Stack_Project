@@ -1,0 +1,117 @@
+<!-- ===== Login Page ===== -->
+<div class="auth-wrapper">
+  <div class="auth-container">
+    <!-- Left Side: Branding Panel -->
+    <div class="auth-branding">
+      <div class="branding-content">
+        <div class="brand-icon">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+        <h1>HeavyLifting</h1>
+        <p class="brand-tagline">
+          Track your workouts. Crush your goals. Elevate your fitness journey.
+        </p>
+        <div class="brand-features">
+          <div class="feature-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Real-time Analytics</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+            <span>Workout Tracking</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-user-group"></i>
+            <span>Coach Integration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Login Form Card -->
+    <div class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in to continue your fitness journey</p>
+        </div>
+
+        <!-- Error Alert -->
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" *ngIf="errorMessage">
+          <i class="fa-solid fa-circle-exclamation me-2"></i>
+          {{ errorMessage }}
+          <button type="button" class="btn-close" (click)="errorMessage = null" aria-label="Close"></button>
+        </div>
+
+        <!-- Login Form -->
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+          <!-- Email Field -->
+          <div class="form-floating-group">
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input
+                type="email"
+                id="loginEmail"
+                class="form-control"
+                formControlName="email"
+                placeholder="Enter your email"
+                [class.is-invalid]="loginForm.get('email')?.touched && loginForm.get('email')?.invalid"
+              />
+            </div>
+            <div class="invalid-feedback-custom"
+                 *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+              <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required.</span>
+              <span *ngIf="loginForm.get('email')?.errors?.['email']">Please enter a valid email address.</span>
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-floating-group">
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                id="loginPassword"
+                class="form-control"
+                formControlName="password"
+                placeholder="Enter your password"
+                [class.is-invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+              />
+              <button type="button" class="password-toggle" (click)="togglePassword()">
+                <i class="fa-solid" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback-custom"
+                 *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+              <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required.</span>
+              <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</span>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="btn btn-primary btn-auth"
+            [disabled]="isLoading"
+          >
+            <span *ngIf="!isLoading">
+              <i class="fa-solid fa-right-to-bracket me-2"></i>Sign In
+            </span>
+            <span *ngIf="isLoading">
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Signing in...
+            </span>
+          </button>
+        </form>
+
+        <!-- Footer Links -->
+        <div class="auth-footer">
+          <p>
+            Don't have an account?
+            <a routerLink="/register" class="auth-link">Create one now</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

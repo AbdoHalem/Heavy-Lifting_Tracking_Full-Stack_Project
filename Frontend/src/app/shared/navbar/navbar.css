@@ -1,0 +1,180 @@
+/* ===== Shared Navbar Styles ===== */
+
+/* Navbar base */
+.navbar-custom {
+  background: rgba(15, 12, 41, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.6rem 0;
+  transition: all 0.3s ease;
+  z-index: 1050;
+}
+
+/* Spacer to offset fixed navbar height */
+.navbar-spacer {
+  height: 62px;
+}
+
+/* ===== Brand ===== */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.navbar-brand:hover {
+  opacity: 0.85;
+}
+
+.brand-icon-nav {
+  font-size: 1.35rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+/* ===== Nav Links ===== */
+.navbar-custom .nav-link {
+  color: rgba(255, 255, 255, 0.7);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.navbar-custom .nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-custom .nav-link.active {
+  color: #fff;
+  background: rgba(102, 126, 234, 0.2);
+}
+
+.navbar-custom .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* ===== Coach Panel Accent ===== */
+.nav-link-coach {
+  color: rgba(255, 193, 7, 0.85) !important;
+}
+
+.nav-link-coach:hover {
+  color: #ffc107 !important;
+  background: rgba(255, 193, 7, 0.1) !important;
+}
+
+.nav-link-coach.active {
+  color: #ffc107 !important;
+  background: rgba(255, 193, 7, 0.15) !important;
+}
+
+/* ===== Register Button (Ghost) ===== */
+.btn-register-nav {
+  border: 1px solid rgba(102, 126, 234, 0.5) !important;
+  color: #667eea !important;
+  border-radius: 8px !important;
+  margin-left: 0.25rem;
+}
+
+.btn-register-nav:hover {
+  background: rgba(102, 126, 234, 0.15) !important;
+  border-color: #667eea !important;
+  color: #fff !important;
+}
+
+/* ===== Logout Link ===== */
+.nav-link-logout {
+  cursor: pointer;
+  color: rgba(220, 53, 69, 0.8) !important;
+}
+
+.nav-link-logout:hover {
+  color: #dc3545 !important;
+  background: rgba(220, 53, 69, 0.1) !important;
+}
+
+/* ===== User Badge ===== */
+.user-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(102, 126, 234, 0.12);
+  color: #a5b4fc;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  white-space: nowrap;
+}
+
+/* ===== Hamburger Toggle ===== */
+.navbar-toggler {
+  border: none;
+  padding: 0.35rem 0.65rem;
+  outline: none;
+  box-shadow: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.toggler-icon {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.25rem;
+  transition: transform 0.3s ease;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background: rgba(15, 12, 41, 0.98);
+    border-radius: 0 0 12px 12px;
+    padding: 0.75rem 1rem;
+    margin-top: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: none;
+  }
+
+  .navbar-custom .nav-link {
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+  }
+
+  .navbar-custom .nav-link.active::after {
+    display: none;
+  }
+
+  .btn-register-nav {
+    margin-left: 0 !important;
+    margin-top: 0.25rem;
+    text-align: center;
+  }
+}

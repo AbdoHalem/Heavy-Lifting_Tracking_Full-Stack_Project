@@ -1,0 +1,131 @@
+<!-- ===== Dashboard Page ===== -->
+<!-- Dashboard Component: Charts and analytics will be integrated here -->
+<div class="dashboard-wrapper">
+  <div class="dashboard-content">
+
+    <!-- Welcome Header -->
+    <div class="dashboard-header">
+      <div class="header-text">
+        <h2 class="display-title">Welcome back, {{ isCoach ? 'Coach ' + (userData?.fullName || '') : (userData?.fullName
+          || 'Athlete') }}!</h2>
+        <p class="header-subtitle">Ready to crush your goals today?</p>
+      </div>
+      <a routerLink="/workout/active" class="btn-start-workout">
+        <i class="fa-solid fa-play"></i>
+        Start Workout
+      </a>
+    </div>
+
+    <!-- Info Alert (demo data notice) -->
+    <div class="dash-alert" role="alert" *ngIf="errorMessage">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>{{ errorMessage }}</span>
+      <button class="alert-dismiss" (click)="errorMessage = null" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-grid">
+      <!-- Stat Card 1: Personal Records -->
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Personal Records</span>
+          <div class="stat-icon-circle icon-primary">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+        </div>
+        <div class="stat-body">
+          <div class="stat-value">{{ totalPrs }}</div>
+          <p class="stat-trend trend-up">
+            <i class="fa-solid fa-arrow-trend-up"></i> +2 this month
+          </p>
+        </div>
+      </div>
+
+      <!-- Stat Card 2: Top Lift -->
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Top Lift</span>
+          <div class="stat-icon-circle icon-cyan">
+            <i class="fa-solid fa-dumbbell"></i>
+          </div>
+        </div>
+        <div class="stat-body">
+          <div class="stat-value">
+            {{ topLift || '—' }}
+          </div>
+          <p class="stat-sub">Heaviest exercise</p>
+        </div>
+      </div>
+
+      <!-- Stat Card 3: Days Tracked -->
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Days Tracked</span>
+          <div class="stat-icon-circle icon-primary">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+        </div>
+        <div class="stat-body">
+          <div class="stat-value">{{ currentStreak }}</div>
+          <p class="stat-sub">Consecutive</p>
+        </div>
+      </div>
+
+      <!-- Stat Card 4: Status -->
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Status</span>
+          <div class="stat-icon-circle" [ngClass]="recoveryPercentage >= 90 ? 'icon-green glow-green' : 'icon-primary'">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+          </div>
+        </div>
+        <div class="stat-body">
+          <div class="stat-value" style="font-size: 1.5rem;">{{ recoveryStatus }}</div>
+          <p class="stat-trend" [ngClass]="recoveryPercentage >= 75 ? 'trend-up' : 'text-warning'">
+            Recovery at {{ recoveryPercentage }}%
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-grid">
+      <!-- Chart Card 1: Personal Records (Bar) -->
+      <div class="glass-card chart-card">
+        <div class="chart-dot-grid"></div>
+        <div class="chart-header">
+          <h3 class="chart-title">Personal Records (kg)</h3>
+        </div>
+        <div class="chart-canvas-wrapper">
+          <canvas baseChart [data]="prChartData" [options]="prChartOptions" [type]="prChartType"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart Card 2: Training Volume (Line) -->
+      <div class="glass-card chart-card">
+        <div class="chart-dot-grid"></div>
+        <div class="chart-header">
+          <h3 class="chart-title">Training Volume (last 30 days)</h3>
+          <div class="chart-pills">
+            <span class="pill pill-active">Volume</span>
+            <span class="pill">Intensity</span>
+          </div>
+        </div>
+        <div class="chart-canvas-wrapper">
+          <canvas baseChart [data]="volumeChartData" [options]="volumeChartOptions" [type]="volumeChartType"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile CTA -->
+    <div class="mobile-cta">
+      <a routerLink="/workout/active" class="btn-start-workout btn-full">
+        <i class="fa-solid fa-play"></i>
+        Start Workout
+      </a>
+    </div>
+
+  </div>
+</div>

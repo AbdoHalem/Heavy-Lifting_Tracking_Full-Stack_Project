@@ -1,0 +1,98 @@
+<!-- ===== Workout History Page ===== -->
+<div class="history-wrapper">
+  <div class="history-content">
+
+    <!-- Page Header -->
+    <div class="history-header">
+      <div>
+        <h2 class="display-title">
+          <i class="fa-solid fa-clock-rotate-left me-2"></i>Workout History
+        </h2>
+        <p class="header-subtitle">Review your past training sessions</p>
+      </div>
+      <a routerLink="/workout/active" class="btn-action">
+        <i class="fa-solid fa-plus"></i> New Workout
+      </a>
+    </div>
+
+    <!-- Info Alert -->
+    <div class="history-alert" *ngIf="errorMessage">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p>Loading workout history...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!isLoading && workoutHistory.length === 0">
+      <i class="fa-solid fa-dumbbell"></i>
+      <h3>No workouts yet</h3>
+      <p>Start your first workout to see your history here.</p>
+      <a routerLink="/workout/active" class="btn-action">
+        <i class="fa-solid fa-play me-1"></i> Start Workout
+      </a>
+    </div>
+
+    <!-- Workout Timeline -->
+    <div class="timeline" *ngIf="!isLoading && workoutHistory.length > 0">
+      <div class="timeline-card glass-card" *ngFor="let session of workoutHistory; let i = index">
+        <!-- Timeline Dot -->
+        <div class="timeline-dot">
+          <i class="fa-solid fa-fire-flame-curved"></i>
+        </div>
+
+        <!-- Card Header -->
+        <div class="session-header">
+          <div class="session-date">
+            <i class="fa-regular fa-calendar me-1"></i>
+            {{ FormatDate(session?.startTime) }}
+          </div>
+          <span class="session-badge">Session #{{ session?.id ?? (i + 1) }}</span>
+        </div>
+
+        <!-- Card Stats -->
+        <div class="session-stats">
+          <div class="session-stat">
+            <span class="stat-num">{{ GetTotalVolume(session) | number }}</span>
+            <span class="stat-lbl">Total Volume (kg)</span>
+          </div>
+          <div class="session-stat">
+            <span class="stat-num">{{ GetSetCount(session) }}</span>
+            <span class="stat-lbl">Sets</span>
+          </div>
+          <div class="session-stat">
+            <span class="stat-num">{{ session?.sets?.length ? session.sets[0]?.exerciseName : '—' }}</span>
+            <span class="stat-lbl">First Exercise</span>
+          </div>
+        </div>
+
+        <!-- Expandable Set List -->
+        <div class="session-sets" *ngIf="session?.sets?.length">
+          <table class="sets-table">
+            <thead>
+              <tr>
+                <th>Exercise</th>
+                <th>Weight</th>
+                <th>Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let set of session.sets">
+                <td>{{ set?.exerciseName ?? '—' }}</td>
+                <td>{{ set?.weight ?? 0 }} kg</td>
+                <td>{{ set?.reps ?? 0 }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

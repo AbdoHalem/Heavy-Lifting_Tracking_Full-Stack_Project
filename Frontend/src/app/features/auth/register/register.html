@@ -1,0 +1,204 @@
+<!-- ===== Register Page ===== -->
+<div class="auth-wrapper">
+  <div class="auth-container">
+    <!-- Left Side: Branding Panel -->
+    <div class="auth-branding">
+      <div class="branding-content">
+        <div class="brand-icon">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+        <h1>HeavyLifting</h1>
+        <p class="brand-tagline">
+          Join thousands of athletes tracking their progress and reaching new personal records.
+        </p>
+        <div class="brand-features">
+          <div class="feature-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Set Personal Goals</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-medal"></i>
+            <span>Track Achievements</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Detailed Reports</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Register Form Card -->
+    <div class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Create Account</h2>
+          <p>Start your fitness journey today</p>
+        </div>
+
+        <!-- Error Alert -->
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" *ngIf="errorMessage">
+          <i class="fa-solid fa-circle-exclamation me-2"></i>
+          {{ errorMessage }}
+          <button type="button" class="btn-close" (click)="errorMessage = null" aria-label="Close"></button>
+        </div>
+
+        <!-- Register Form -->
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+          <!-- Full Name Field -->
+          <div class="form-floating-group">
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input
+                type="text"
+                id="registerFullName"
+                class="form-control"
+                formControlName="fullName"
+                placeholder="Full Name"
+                [class.is-invalid]="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.invalid"
+              />
+            </div>
+            <div class="invalid-feedback-custom"
+                 *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.invalid">
+              <span *ngIf="registerForm.get('fullName')?.errors?.['required']">Full name is required.</span>
+              <span *ngIf="registerForm.get('fullName')?.errors?.['minlength']">Name must be at least 2 characters.</span>
+            </div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-floating-group">
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input
+                type="email"
+                id="registerEmail"
+                class="form-control"
+                formControlName="email"
+                placeholder="Email Address"
+                [class.is-invalid]="registerForm.get('email')?.touched && registerForm.get('email')?.invalid"
+              />
+            </div>
+            <div class="invalid-feedback-custom"
+                 *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+              <span *ngIf="registerForm.get('email')?.errors?.['required']">Email is required.</span>
+              <span *ngIf="registerForm.get('email')?.errors?.['email']">Please enter a valid email address.</span>
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-floating-group">
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                id="registerPassword"
+                class="form-control"
+                formControlName="password"
+                placeholder="Password"
+                [class.is-invalid]="registerForm.get('password')?.touched && registerForm.get('password')?.invalid"
+              />
+              <button type="button" class="password-toggle" (click)="togglePassword()">
+                <i class="fa-solid" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback-custom"
+                 *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+              <span *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</span>
+              <span *ngIf="registerForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</span>
+            </div>
+          </div>
+
+          <!-- Body Weight & Gender Row -->
+          <div class="form-row">
+            <!-- Body Weight -->
+            <div class="form-floating-group form-col">
+              <div class="input-icon-wrapper">
+                <i class="fa-solid fa-weight-scale input-icon"></i>
+                <input
+                  type="number"
+                  id="registerBodyWeight"
+                  class="form-control"
+                  formControlName="bodyWeight"
+                  placeholder="Weight (kg)"
+                  [class.is-invalid]="registerForm.get('bodyWeight')?.touched && registerForm.get('bodyWeight')?.invalid"
+                />
+              </div>
+              <div class="invalid-feedback-custom"
+                   *ngIf="registerForm.get('bodyWeight')?.touched && registerForm.get('bodyWeight')?.invalid">
+                <span *ngIf="registerForm.get('bodyWeight')?.errors?.['required']">Weight is required.</span>
+                <span *ngIf="registerForm.get('bodyWeight')?.errors?.['min']">Minimum 20 kg.</span>
+                <span *ngIf="registerForm.get('bodyWeight')?.errors?.['max']">Maximum 500 kg.</span>
+              </div>
+            </div>
+
+            <!-- Gender Toggle -->
+            <div class="form-floating-group form-col">
+              <div class="gender-toggle-wrapper">
+                <button
+                  type="button"
+                  class="gender-btn"
+                  [class.active]="registerForm.get('isMale')?.value === true"
+                  (click)="registerForm.patchValue({ isMale: true })"
+                >
+                  <i class="fa-solid fa-mars"></i> Male
+                </button>
+                <button
+                  type="button"
+                  class="gender-btn"
+                  [class.active]="registerForm.get('isMale')?.value === false"
+                  (click)="registerForm.patchValue({ isMale: false })"
+                >
+                  <i class="fa-solid fa-venus"></i> Female
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Type (Subscription Plan) -->
+          <div class="form-floating-group">
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-id-badge input-icon"></i>
+              <select
+                id="registerSubscriptionPlan"
+                class="form-control"
+                formControlName="subscriptionPlan"
+                [class.is-invalid]="registerForm.get('subscriptionPlan')?.touched && registerForm.get('subscriptionPlan')?.invalid"
+              >
+                <option [ngValue]="0">Trainee (Free Plan)</option>
+                <option [ngValue]="1">Trainee (Premium Plan)</option>
+                <option [ngValue]="2">Coach (Pro Dashboard)</option>
+              </select>
+            </div>
+            <div class="invalid-feedback-custom"
+                 *ngIf="registerForm.get('subscriptionPlan')?.touched && registerForm.get('subscriptionPlan')?.invalid">
+              <span>Please select an account type.</span>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="btn btn-primary btn-auth"
+            [disabled]="isLoading"
+          >
+            <span *ngIf="!isLoading">
+              <i class="fa-solid fa-user-plus me-2"></i>Create Account
+            </span>
+            <span *ngIf="isLoading">
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Creating account...
+            </span>
+          </button>
+        </form>
+
+        <!-- Footer Links -->
+        <div class="auth-footer">
+          <p>
+            Already have an account?
+            <a routerLink="/login" class="auth-link">Sign in here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

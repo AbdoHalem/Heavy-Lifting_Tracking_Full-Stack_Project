@@ -1,0 +1,222 @@
+<!-- ===== User Profile Page (Dark Glassmorphism) ===== -->
+<div class="profile-wrapper">
+  <div class="profile-content">
+
+    <!-- Page Header -->
+    <div class="profile-page-header">
+      <h2 class="display-title">
+        <i class="fa-solid fa-user-gear me-2"></i>My Profile
+      </h2>
+      <p class="header-subtitle">Manage your account details and preferences</p>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p>Loading your profile...</p>
+    </div>
+
+    <!-- Profile Content -->
+    <div *ngIf="!isLoading">
+
+      <!-- Success Alert -->
+      <div class="profile-alert alert-success" *ngIf="successMessage">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>{{ successMessage }}</span>
+        <button class="alert-dismiss" (click)="successMessage = null">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Error Alert -->
+      <div class="profile-alert alert-danger" *ngIf="errorMessage">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span>{{ errorMessage }}</span>
+        <button class="alert-dismiss" (click)="errorMessage = null">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- User Info Card (Read-Only Overview) -->
+      <div class="glass-card info-card" *ngIf="userData">
+        <div class="info-row">
+          <div class="profile-avatar">
+            <i class="fa-solid fa-circle-user"></i>
+          </div>
+          <div class="info-details">
+            <h3 class="user-display-name">{{ userData?.fullName || 'User' }}</h3>
+            <p class="user-email">
+              <i class="fa-solid fa-envelope me-1"></i>{{ userData?.email || '—' }}
+            </p>
+            <div class="role-badges" *ngIf="userData?.roles?.length">
+              <span class="role-badge" *ngFor="let role of userData.roles">
+                <i class="fa-solid fa-shield-halved me-1"></i>{{ role }}
+              </span>
+            </div>
+
+            <div class="subscription-actions" *ngIf="userPlan === 1"
+              style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05);">
+              <span class="badge"
+                style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; margin-right: 15px; border: 1px solid rgba(245, 158, 11, 0.3);">
+                <i class="fa-solid fa-crown me-1"></i> Premium Active
+              </span>
+              <button class="btn-cancel-sub" (click)="CancelSubscription()" [disabled]="isDowngrading"
+                style="background: transparent; color: #ef4444; border: 1px solid #ef4444; padding: 5px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; transition: all 0.2s;">
+                <span *ngIf="!isDowngrading">Cancel Premium</span>
+                <span *ngIf="isDowngrading"><span
+                    class="spinner-border spinner-border-sm me-1"></span>Canceling...</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Profile Card -->
+      <div class="glass-card edit-card">
+        <div class="card-section-header">
+          <i class="fa-solid fa-pen-to-square me-2"></i>Edit Profile
+        </div>
+        <div class="card-section-body">
+          <form [formGroup]="profileForm" (ngSubmit)="SaveProfile()" novalidate>
+
+            <!-- Full Name -->
+            <div class="form-field">
+              <label for="profileFullName" class="field-label">
+                <i class="fa-solid fa-user me-1"></i> Full Name
+              </label>
+              <input type="text" id="profileFullName" class="dark-input" formControlName="fullName"
+                placeholder="Enter your full name"
+                [class.is-invalid]="profileForm.get('fullName')?.touched && profileForm.get('fullName')?.invalid" />
+              <div class="field-error"
+                *ngIf="profileForm.get('fullName')?.touched && profileForm.get('fullName')?.invalid">
+                <span *ngIf="profileForm.get('fullName')?.errors?.['required']">Full name is required.</span>
+                <span *ngIf="profileForm.get('fullName')?.errors?.['minlength']">Name must be at least 2
+                  characters.</span>
+              </div>
+            </div>
+
+            <!-- Body Weight -->
+            <div class="form-field">
+              <label for="profileBodyWeight" class="field-label">
+                <i class="fa-solid fa-weight-scale me-1"></i> Body Weight (kg)
+              </label>
+              <input type="number" id="profileBodyWeight" class="dark-input" formControlName="bodyWeight"
+                placeholder="Enter your body weight"
+                [class.is-invalid]="profileForm.get('bodyWeight')?.touched && profileForm.get('bodyWeight')?.invalid" />
+              <div class="field-error"
+                *ngIf="profileForm.get('bodyWeight')?.touched && profileForm.get('bodyWeight')?.invalid">
+                <span *ngIf="profileForm.get('bodyWeight')?.errors?.['required']">Body weight is required.</span>
+                <span *ngIf="profileForm.get('bodyWeight')?.errors?.['min']">Minimum weight is 20 kg.</span>
+                <span *ngIf="profileForm.get('bodyWeight')?.errors?.['max']">Maximum weight is 500 kg.</span>
+              </div>
+            </div>
+
+            <!-- Save Button -->
+            <button type="submit" class="btn-save" [disabled]="isSaving || profileForm.invalid">
+              <span *ngIf="!isSaving">
+                <i class="fa-solid fa-floppy-disk me-2"></i>Save Changes
+              </span>
+              <span *ngIf="isSaving">
+                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                Saving...
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===== Explore Coaches (Trainees Only) ===== -->
+      <div class="glass-card coaches-card" *ngIf="!isCoach">
+        <div class="card-section-header coaches-header">
+          <i class="fa-solid fa-chalkboard-user me-2"></i>Explore Coaches
+        </div>
+        <div class="card-section-body">
+
+          <div *ngIf="userPlan === 0" class="premium-lock-card"
+            style="padding: 3rem; text-align: center; background: rgba(30, 20, 50, 0.4); backdrop-filter: blur(12px); border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); margin-top: 1rem;">
+            <div class="lock-icon-circle"
+              style="width: 70px; height: 70px; background: rgba(109, 40, 217, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 1px solid #6d28d9; box-shadow: 0 0 20px rgba(109, 40, 217, 0.4);">
+              <i class="fa-solid fa-crown" style="color: #f59e0b; font-size: 1.8rem;"></i>
+            </div>
+            <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #fff;">Unlock Personal
+              Coaching</h3>
+            <p style="color: #cca7f5; max-width: 400px; margin: 0 auto 1.5rem; font-size: 0.9rem; line-height: 1.6;">
+              Upgrade to <span style="color: #f59e0b; font-weight: bold;">HeavyLifting Premium</span> today to connect
+              with professional coaches, get custom workout plans, and accelerate your progress!
+            </p>
+            <button class="btn-upgrade" (click)="UpgradeAccount()" [disabled]="isUpgrading"
+              style="background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%); color: white; border: none; padding: 10px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: transform 0.2s;">
+
+              <span *ngIf="!isUpgrading">
+                <i class="fa-solid fa-bolt me-2" style="color: #f59e0b;"></i> Upgrade Now
+              </span>
+              <span *ngIf="isUpgrading">
+                <span class="spinner-border spinner-border-sm me-2" role="status"></span> Upgrading...
+              </span>
+
+            </button>
+          </div>
+
+          <!-- Loading -->
+          <div *ngIf="userPlan > 0">
+            <div class="loading-state compact" *ngIf="isCoachesLoading">
+              <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+              <span>Loading coaches...</span>
+            </div>
+
+            <!-- Empty -->
+            <div class="empty-state compact" *ngIf="!isCoachesLoading && availableCoaches.length === 0">
+              <i class="fa-solid fa-users-slash"></i>
+              <p>No coaches available at the moment.</p>
+            </div>
+
+            <!-- Coach List -->
+            <div class="coaches-list" *ngIf="!isCoachesLoading && availableCoaches.length > 0">
+              <div class="coach-row" *ngFor="let coach of availableCoaches"
+                [class.coach-assigned]="userData?.coachId === coach?.id">
+                <!-- Avatar -->
+                <div class="coach-avatar">
+                  <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <!-- Info -->
+                <div class="coach-details">
+                  <strong>{{ coach?.fullName ?? '—' }}</strong>
+                  <small>{{ coach?.email ?? '—' }}</small>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="coach-actions">
+                  <!-- Already Assigned -->
+                  <ng-container *ngIf="userData?.coachId === coach?.id">
+                    <span class="badge-assigned">
+                      <i class="fa-solid fa-check me-1"></i>Assigned
+                    </span>
+                    <button class="btn-leave-coach" (click)="UnassignCoach()" title="Leave this coach">
+                      <i class="fa-solid fa-user-minus me-1"></i>Leave
+                    </button>
+                  </ng-container>
+
+                  <!-- Not Assigned -->
+                  <button *ngIf="userData?.coachId !== coach?.id" class="btn-select-coach"
+                    (click)="AssignCoach(coach?.id)" [disabled]="isAssigning">
+                    <span *ngIf="!isAssigning">
+                      <i class="fa-solid fa-user-plus me-1"></i>Select Coach
+                    </span>
+                    <span *ngIf="isAssigning">
+                      <span class="spinner-border spinner-border-sm me-1"></span>...
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>

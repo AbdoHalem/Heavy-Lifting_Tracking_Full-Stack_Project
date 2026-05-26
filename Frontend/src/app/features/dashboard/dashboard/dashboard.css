@@ -1,0 +1,423 @@
+/* ===== Dashboard Styles — Dark Glassmorphism Theme ===== */
+/* Converted from Stitch Tailwind design to pure CSS */
+
+/* ===== Fonts ===== */
+/* @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Space+Grotesk:wght@600;700&display=swap'); */
+
+/* ===== Design Tokens ===== */
+:host {
+  --bg-surface: #10131a;
+  --bg-surface-container: #1d2026;
+  --bg-surface-high: #272a31;
+  --bg-surface-highest: #32353c;
+  --text-on-surface: #e1e2eb;
+  --text-on-surface-var: #ccc3d7;
+  --text-white: #ffffff;
+  --color-primary: #d3bbff;
+  --color-primary-ctr: #6d28d9;
+  --color-secondary: #4edea3;
+  --color-tertiary: #4cd7f6;
+  --color-error: #ffb4ab;
+  --outline: rgba(255, 255, 255, 0.1);
+  --outline-faint: rgba(255, 255, 255, 0.05);
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --ff-display: 'Plus Jakarta Sans', sans-serif;
+  --ff-metric: 'Space Grotesk', sans-serif;
+}
+
+/* ===== Page Wrapper ===== */
+.dashboard-wrapper {
+  min-height: calc(100vh - 62px);
+  background-color: var(--bg-surface);
+  color: var(--text-on-surface);
+  overflow-x: hidden;
+}
+
+.dashboard-content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ===== Header Section ===== */
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.display-title {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.02em;
+  color: var(--text-white);
+  margin: 0 0 8px;
+}
+
+.header-subtitle {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--text-on-surface-var);
+  margin: 0;
+}
+
+/* ===== Start Workout CTA ===== */
+.btn-start-workout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-primary-ctr);
+  color: var(--text-white);
+  padding: 16px 32px;
+  border-radius: 12px;
+  border: none;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(109, 40, 217, 0.5);
+  transition: all 0.3s ease;
+}
+
+.btn-start-workout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(109, 40, 217, 0.8);
+  color: var(--text-white);
+}
+
+.btn-start-workout:active {
+  transform: scale(0.95);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ===== Info Alert ===== */
+.dash-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(109, 40, 217, 0.12);
+  border: 1px solid rgba(109, 40, 217, 0.25);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--color-primary);
+}
+
+.dash-alert i:first-child {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.dash-alert span {
+  flex: 1;
+}
+
+.alert-dismiss {
+  background: none;
+  border: none;
+  color: var(--text-on-surface-var);
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.alert-dismiss:hover {
+  color: var(--text-white);
+}
+
+/* ===== Glass Card Base ===== */
+.glass-card {
+  background-color: rgba(31, 41, 55, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-2xl);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  box-shadow: 0 0 20px rgba(109, 40, 217, 0.3);
+}
+
+/* ===== Stats Grid ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+/* ===== Stat Card ===== */
+.stat-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.stat-label {
+  font-family: var(--ff-metric);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-on-surface-var);
+}
+
+.stat-icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.icon-primary {
+  background: rgba(109, 40, 217, 0.2);
+  color: var(--color-primary);
+}
+
+.stat-card:hover .icon-primary {
+  background: rgba(109, 40, 217, 0.3);
+}
+
+.icon-cyan {
+  background: rgba(76, 215, 246, 0.2);
+  color: var(--color-tertiary);
+}
+
+.stat-card:hover .icon-cyan {
+  background: rgba(76, 215, 246, 0.3);
+}
+
+.icon-green {
+  background: rgba(78, 222, 163, 0.2);
+  color: var(--color-secondary);
+}
+
+.stat-card:hover .icon-green {
+  background: rgba(78, 222, 163, 0.3);
+}
+
+.glow-green {
+  box-shadow: 0 0 15px rgba(78, 222, 163, 0.3);
+}
+
+.stat-body .stat-value {
+  font-family: var(--ff-metric);
+  font-size: 40px;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--text-white);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  margin-bottom: 4px;
+}
+
+.stat-trend {
+  font-family: var(--ff-display);
+  font-size: 14px;
+  color: var(--color-secondary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-trend i {
+  font-size: 14px;
+}
+
+.stat-sub {
+  font-family: var(--ff-display);
+  font-size: 14px;
+  color: var(--text-on-surface-var);
+  margin: 0;
+}
+
+/* ===== Charts Grid ===== */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* ===== Chart Card ===== */
+.chart-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.chart-title {
+  font-family: var(--ff-display);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--text-white);
+  margin: 0;
+}
+
+/* ===== Chart Pills (Volume / Intensity toggle) ===== */
+.chart-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.pill {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-family: var(--ff-metric);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-on-surface-var);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pill-active {
+  background: rgba(109, 40, 217, 0.1);
+  color: var(--color-primary);
+  border-color: rgba(109, 40, 217, 0.3);
+}
+
+/* ===== Chart Canvas Wrapper ===== */
+.chart-canvas-wrapper {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  background: rgba(50, 53, 60, 0.2);
+  border-radius: 12px;
+  border: 1px solid var(--outline-faint);
+  padding: 12px;
+  margin-top: 8px;
+}
+
+/* ===== Decorative Dot Grid Background ===== */
+.chart-dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=");
+  mask-image: linear-gradient(to bottom, white, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, white, transparent);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ===== Mobile CTA ===== */
+.mobile-cta {
+  display: none;
+  margin-top: 24px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1199.98px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .display-title {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Hide desktop CTA, show mobile CTA */
+  .dashboard-header .btn-start-workout {
+    display: none;
+  }
+
+  .mobile-cta {
+    display: block;
+  }
+
+  .stat-body .stat-value {
+    font-size: 28px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dashboard-content {
+    padding: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .display-title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .chart-card {
+    min-height: 320px;
+  }
+
+  .chart-title {
+    font-size: 18px;
+  }
+
+  .chart-pills {
+    display: none;
+  }
+}
