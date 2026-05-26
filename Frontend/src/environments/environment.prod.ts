@@ -2,5 +2,6 @@
 
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://heavylifting-gym.runasp.net/api',
+  // apiBaseUrl: 'https://heavylifting-gym.runasp.net/api',
+  apiBaseUrl: '/api'
 };
