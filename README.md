@@ -5,7 +5,7 @@
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 ![System Architecture](https://img.shields.io/badge/Architecture-Clean_Architecture-brightgreen?style=for-the-badge)
 
-## 📖 About The Project
+## 📖 About The Project (https://lnkd.in/dGFA7_9w)
 
 **HeavyLifting** is a comprehensive, full-stack fitness tracking application designed to help athletes monitor their progress, track workout volumes, and achieve their personal records. The platform operates on a **Freemium Business Model**, providing robust tracking features for free users, while offering a premium tier for advanced analytics and professional Coach integration.
 
